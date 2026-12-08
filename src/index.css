@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Mulish", sans-serif;
+    --font-body: "Instrument Sans", sans-serif;
+    --font-mono: "Spline Sans Mono", monospace;
+    --font-serif: "Lora", serif;
+    --font-jakarta: "Plus Jakarta Sans", sans-serif;
+  }
+
+  html {
+    background-color: #0B1229;
+    color: #DCE1FF;
+    font-family: var(--font-body);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0B1229;
+    color: #DCE1FF;
+  }
+
+  /* Custom subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060D24;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2D344C;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #424656;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-body {
+  font-family: var(--font-body);
+}
+.font-mono-studio {
+  font-family: var(--font-mono);
+}
+.font-note-instrument {
+  font-family: "Instrument Sans", sans-serif;
+}
+.font-note-mulish {
+  font-family: "Mulish", sans-serif;
+}
+.font-note-mono {
+  font-family: "Spline Sans Mono", monospace;
+}
+.font-note-serif {
+  font-family: "Lora", serif;
+}
+.font-note-jakarta {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

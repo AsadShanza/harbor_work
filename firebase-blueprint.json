@@ -1,0 +1,960 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Harbor Work studio creator profile and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Creator display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Creator email address."
+        },
+        "photoURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Optional avatar URL."
+        },
+        "sfxEnabled": {
+          "type": "boolean",
+          "description": "Whether subtle studio sound effects are enabled."
+        },
+        "youtubeAuthEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Preferred Gmail address for opening YouTube links."
+        },
+        "youtubeAuthUserIndex": {
+          "type": "integer",
+          "description": "Optional legacy Chrome authuser index."
+        },
+        "youtubeAccounts": {
+          "type": "array",
+          "description": "Bounded list (max 20) of saved Chrome YouTube account presets (id, name, email)."
+        },
+        "geminiModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Last selected Gemini Chat model ID (legacy alias)."
+        },
+        "geminiChatModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Last selected Gemini Chat model ID."
+        },
+        "geminiVoiceModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Last selected Gemini Voice (TTS) model ID."
+        },
+        "geminiImageModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Last selected Gemini Image generation model ID."
+        },
+        "geminiTierMap": {
+          "type": "object",
+          "description": "User-editable mapping of Gemini model IDs to 'free' or 'paid'."
+        },
+        "claudeDefaultEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Preferred default email for Claude account bar."
+        },
+        "claudeCodeDefaultEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Preferred default email for Claude Code account bar."
+        },
+        "chatgptDefaultEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Preferred default email for ChatGPT account bar."
+        },
+        "claudeChatModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Last selected Claude model ID."
+        },
+        "claudeTierMap": {
+          "type": "object",
+          "description": "User-editable mapping of Claude model IDs to 'free' or 'paid'."
+        },
+        "openaiChatModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Last selected OpenAI Chat model ID."
+        },
+        "openaiVoiceModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Last selected OpenAI Voice (TTS) model ID."
+        },
+        "openaiImageModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Last selected OpenAI Image generation model ID."
+        },
+        "openaiTierMap": {
+          "type": "object",
+          "description": "User-editable mapping of OpenAI model IDs to 'free' or 'paid'."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "sfxEnabled", "createdAt", "updatedAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "A colorful, customizable creator note in Harbor Work Notepad.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique document ID for the note."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the note owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Note title."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500000,
+          "description": "Long-form note body text."
+        },
+        "color": {
+          "type": "string",
+          "enum": ["navy", "blue", "amber", "emerald", "crimson", "indigo", "slate"],
+          "description": "Color theme key for the note card."
+        },
+        "fontFamily": {
+          "type": "string",
+          "enum": ["instrument", "mulish", "mono", "serif", "jakarta"],
+          "description": "Font family key used in the note editor and card."
+        },
+        "isArchived": {
+          "type": "boolean",
+          "description": "Whether the note is archived."
+        },
+        "isPinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned to the top."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "title", "content", "color", "fontFamily", "isArchived", "isPinned", "createdAt", "updatedAt"]
+    },
+    "MasterPrompt": {
+      "title": "MasterPrompt",
+      "description": "A reusable named AI production prompt with one-click copy tracking.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique document ID for the master prompt."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the prompt owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Human-readable name of the master prompt."
+        },
+        "promptText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100000,
+          "description": "Full prompt text ready for one-click copying."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Workflow category label."
+        },
+        "targetModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Target AI model or tool name."
+        },
+        "copyCount": {
+          "type": "integer",
+          "description": "Total number of one-click copies."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "name", "promptText", "category", "targetModel", "copyCount", "createdAt", "updatedAt"]
+    },
+    "YouTubeChannel": {
+      "title": "YouTubeChannel",
+      "description": "A tracked YouTube competitor channel with cached YouTube Data API v3 metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique document ID for the tracked channel."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the creator who saved this channel."
+        },
+        "channelName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name of the YouTube channel."
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Channel handle (e.g. @Channel)."
+        },
+        "channelUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500,
+          "description": "Full YouTube channel URL."
+        },
+        "niche": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Channel niche label."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000,
+          "description": "Observations about hooks, thumbnails, or cadence."
+        },
+        "totalVideos": {
+          "type": "integer",
+          "description": "Total videos count."
+        },
+        "watchedIndex": {
+          "type": "integer",
+          "description": "Currently watched video index position."
+        },
+        "youtubeChannelId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "description": "Resolved YouTube UC... channel ID for batched lookups."
+        },
+        "uploadsPlaylistId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "description": "Resolved YouTube uploads playlist ID."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Channel avatar logo URL."
+        },
+        "subscriberCount": {
+          "type": "integer",
+          "description": "Cached total subscriber count."
+        },
+        "subscribersHidden": {
+          "type": "boolean",
+          "description": "Whether the channel hides subscriber counts."
+        },
+        "averageViews": {
+          "type": "integer",
+          "description": "Average views across the channel's last 30 videos."
+        },
+        "lastSyncedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last YouTube API sync."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "channelName", "handle", "channelUrl", "niche", "notes", "totalVideos", "watchedIndex", "createdAt", "updatedAt"]
+    },
+    "ChannelVideo": {
+      "title": "ChannelVideo",
+      "description": "An indexed video entry logged under a tracked YouTube channel.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique document ID for the video entry."
+        },
+        "channelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent YouTubeChannel document ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the owner."
+        },
+        "videoIndex": {
+          "type": "integer",
+          "description": "Index position number in the channel catalog."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Video title."
+        },
+        "videoUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500,
+          "description": "Direct YouTube video URL."
+        },
+        "viewsLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Views or note summary."
+        },
+        "feedType": {
+          "type": "string",
+          "enum": ["recent", "latest", "popular"],
+          "description": "Feed tab category."
+        },
+        "isWatched": {
+          "type": "boolean",
+          "description": "Whether this video is marked as watched."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["id", "channelId", "ownerId", "videoIndex", "title", "videoUrl", "viewsLabel", "feedType", "isWatched", "createdAt", "updatedAt"]
+    },
+    "YouTubeAnalyticsCache": {
+      "title": "YouTubeAnalyticsCache",
+      "description": "Per-user 30-minute cached 7-day video scan across tracked channels.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "recentVideos": {
+          "type": "array",
+          "description": "Bounded list (max 240) of 7-day videos with view stats and outlier scores."
+        },
+        "lastSyncedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last sync."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "recentVideos", "lastSyncedAt", "createdAt", "updatedAt"]
+    },
+    "DailyOutlierLog": {
+      "title": "DailyOutlierLog",
+      "description": "Daily snapshot of outlier videos (>=10x) saved per date for historical tracking.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Document ID (${uid}_${YYYY_MM_DD})."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the log owner."
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Calendar date in YYYY-MM-DD format."
+        },
+        "entries": {
+          "type": "array",
+          "description": "Bounded list (max 100) of outlier video snapshots for this day."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "dateKey", "entries", "createdAt", "updatedAt"]
+    },
+    "ColabPrompt": {
+      "title": "ColabPrompt",
+      "description": "A saved Colab notebook prompt (extracted text only) owned by the signed-in creator.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique document ID for the Colab prompt."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the prompt owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Custom user-defined name for the Colab prompt."
+        },
+        "promptText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500000,
+          "description": "Extracted or edited Colab prompt text."
+        },
+        "copyCount": {
+          "type": "integer",
+          "description": "Total number of copies."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "name", "promptText", "copyCount", "createdAt", "updatedAt"]
+    },
+    "MarkdownDocument": {
+      "title": "MarkdownDocument",
+      "description": "A saved Markdown document owned by the signed-in creator.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique document ID for the Markdown document."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the document owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Custom user-defined name for the Markdown document."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900000,
+          "description": "Raw Markdown content."
+        },
+        "copyCount": {
+          "type": "integer",
+          "description": "Total number of copies."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "name", "content", "copyCount", "createdAt", "updatedAt"]
+    },
+    "GeminiChat": {
+      "title": "GeminiChat",
+      "description": "A saved Gemini conversation header owned by the signed-in creator.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique document ID for the chat."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the chat owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "User-editable chat title."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Gemini model ID used for this chat."
+        },
+        "systemInstruction": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10000,
+          "description": "Optional system instruction for the chat."
+        },
+        "temperature": {
+          "type": "number",
+          "description": "Temperature setting (0.0 to 2.0)."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of messages in the subcollection."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Short preview of the latest message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "title", "model", "systemInstruction", "temperature", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "GeminiChatMessage": {
+      "title": "GeminiChatMessage",
+      "description": "An individual message stored inside a GeminiChat messages subcollection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique document ID for the chat message."
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent GeminiChat document ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the message owner."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Speaker role in conversation."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500000,
+          "description": "Markdown or plain text message body."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "Whether the message included an attached image."
+        },
+        "attachmentName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Optional attached image file name."
+        },
+        "orderIndex": {
+          "type": "integer",
+          "description": "Sequential message order inside the chat."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["id", "chatId", "ownerId", "role", "text", "hasImage", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "GeminiVoiceItem": {
+      "title": "GeminiVoiceItem",
+      "description": "A generated Gemini TTS speech clip metadata (and small audio) owned by the signed-in creator.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique document ID for the voice generation."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the voice clip owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Editable name for the generated voice item."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "Synthesized script text."
+        },
+        "voiceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Prebuilt Gemini voice name used."
+        },
+        "styleInstruction": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional voice style direction."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Gemini TTS model ID used."
+        },
+        "audioStoredInDb": {
+          "type": "boolean",
+          "description": "Whether small PCM audio was stored in Firestore or kept only in session."
+        },
+        "audioBase64": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 750000,
+          "description": "Optional base64 24kHz mono PCM audio when under size limit."
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Approximate audio duration in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "title", "text", "voiceName", "styleInstruction", "model", "audioStoredInDb", "durationSec", "createdAt", "updatedAt"]
+    },
+    "ProviderChat": {
+      "title": "ProviderChat",
+      "description": "A saved Claude or ChatGPT conversation header owned by the signed-in creator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "enum": ["claude", "openai"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "systemInstruction": { "type": "string", "minLength": 0, "maxLength": 10000 },
+        "temperature": { "type": "number" },
+        "messageCount": { "type": "integer" },
+        "lastMessagePreview": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "provider", "title", "model", "systemInstruction", "temperature", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "ProviderChatMessage": {
+      "title": "ProviderChatMessage",
+      "description": "An individual message stored inside a ProviderChat messages subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "minLength": 0, "maxLength": 500000 },
+        "hasAttachment": { "type": "boolean" },
+        "attachmentName": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chatId", "ownerId", "role", "text", "hasAttachment", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "OpenAIVoiceItem": {
+      "title": "OpenAIVoiceItem",
+      "description": "A generated OpenAI TTS MP3 voice clip owned by the signed-in creator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 20000 },
+        "voiceName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "styleInstruction": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "audioStoredInDb": { "type": "boolean" },
+        "audioBase64": { "type": "string", "minLength": 0, "maxLength": 750000 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "text", "voiceName", "styleInstruction", "model", "audioStoredInDb", "mimeType", "createdAt", "updatedAt"]
+    },
+    "ClaudeCodeCommand": {
+      "title": "ClaudeCodeCommand",
+      "description": "A saved Claude Code command or prompt snippet owned by the signed-in creator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "commandText": { "type": "string", "minLength": 1, "maxLength": 50000 },
+        "copyCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "commandText", "copyCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private creator profile document isolated per authenticated user."
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "Creator notes in Harbor Work Colorful Notepad, scoped by ownerId."
+    },
+    "/prompts/{promptId}": {
+      "schema": { "$ref": "#/entities/MasterPrompt" },
+      "description": "Saved Master Prompts library, scoped by ownerId."
+    },
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/YouTubeChannel" },
+      "description": "Tracked YouTube channels in YouTube Tracker, scoped by ownerId."
+    },
+    "/channels/{channelId}/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/ChannelVideo" },
+      "description": "Indexed videos subcollection under each tracked YouTube channel."
+    },
+    "/youtubeCache/{userId}": {
+      "schema": { "$ref": "#/entities/YouTubeAnalyticsCache" },
+      "description": "Private 30-minute YouTube scan cache per authenticated user."
+    },
+    "/outlierLogs/{logId}": {
+      "schema": { "$ref": "#/entities/DailyOutlierLog" },
+      "description": "Daily YouTube outlier logs scoped by ownerId."
+    },
+    "/colabPrompts/{colabPromptId}": {
+      "schema": { "$ref": "#/entities/ColabPrompt" },
+      "description": "Saved Colab notebook prompts (extracted text only) scoped by ownerId."
+    },
+    "/markdownDocs/{markdownDocId}": {
+      "schema": { "$ref": "#/entities/MarkdownDocument" },
+      "description": "Saved Markdown Reader documents scoped by ownerId."
+    },
+    "/geminiChats/{chatId}": {
+      "schema": { "$ref": "#/entities/GeminiChat" },
+      "description": "Saved Gemini chat headers scoped by ownerId."
+    },
+    "/geminiChats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/GeminiChatMessage" },
+      "description": "Messages subcollection under each saved Gemini chat."
+    },
+    "/geminiVoices/{voiceId}": {
+      "schema": { "$ref": "#/entities/GeminiVoiceItem" },
+      "description": "Saved Gemini TTS voice items scoped by ownerId."
+    },
+    "/providerChats/{chatId}": {
+      "schema": { "$ref": "#/entities/ProviderChat" },
+      "description": "Saved Claude and ChatGPT chat headers scoped by ownerId."
+    },
+    "/providerChats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ProviderChatMessage" },
+      "description": "Messages subcollection under each saved Claude or ChatGPT chat."
+    },
+    "/openaiVoices/{voiceId}": {
+      "schema": { "$ref": "#/entities/OpenAIVoiceItem" },
+      "description": "Saved OpenAI TTS voice items scoped by ownerId."
+    },
+    "/claudeCodeCommands/{commandId}": {
+      "schema": { "$ref": "#/entities/ClaudeCodeCommand" },
+      "description": "Saved Claude Code CLI commands and prompts scoped by ownerId."
+    }
+  }
+}

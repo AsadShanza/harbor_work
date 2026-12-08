@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harbor Work — YouTube Tracker (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2a7853afe55612f7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FF9500',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'light-primary': '#0050CB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0066FF',
+        'light-on-primary-container': '#F8F7FF',
+        'light-secondary': '#8C5000',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE9400',
+        'light-on-secondary-container': '#633700',
+        'light-tertiary': '#A33200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CC4204',
+        'light-on-tertiary-container': '#FFF6F4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#141A32',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D3D9F8',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#EBEDFF',
+        'light-surface-container-high': '#E3E7FF',
+        'light-surface-container-highest': '#DCE1FF',
+        'light-on-surface': '#141A32',
+        'light-surface-variant': '#DEE2F5',
+        'light-on-surface-variant': '#424656',
+        'light-outline': '#727687',
+        'light-outline-variant': '#C2C6D8',
+        'light-inverse-surface': '#292F48',
+        'light-inverse-on-surface': '#EFF0FF',
+        'light-inverse-primary': '#B3C5FF',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#002B75',
+        'dark-primary-container': '#0066FF',
+        'dark-on-primary-container': '#F8F7FF',
+        'dark-secondary': '#FFBC7C',
+        'dark-on-secondary': '#4B2800',
+        'dark-secondary-container': '#FE9400',
+        'dark-on-secondary-container': '#633700',
+        'dark-tertiary': '#FFB59D',
+        'dark-on-tertiary': '#5D1900',
+        'dark-tertiary-container': '#CC4204',
+        'dark-on-tertiary-container': '#FFF6F4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1229',
+        'dark-on-background': '#DCE1FF',
+        'dark-surface': '#0B1229',
+        'dark-surface-dim': '#0B1229',
+        'dark-surface-bright': '#323851',
+        'dark-surface-container-lowest': '#060D24',
+        'dark-surface-container-low': '#141A32',
+        'dark-surface-container': '#181E36',
+        'dark-surface-container-high': '#222941',
+        'dark-surface-container-highest': '#2D344C',
+        'dark-on-surface': '#DCE1FF',
+        'dark-surface-variant': '#424656',
+        'dark-on-surface-variant': '#C2C6D8',
+        'dark-outline': '#8C90A1',
+        'dark-outline-variant': '#424656',
+        'dark-inverse-surface': '#DCE1FF',
+        'dark-inverse-on-surface': '#292F48',
+        'dark-inverse-primary': '#0054D6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes studioFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .studio-enter {
+      animation: studioFadeIn 240ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .studio-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Sticky Mobile Header (Shell Parity with Studio Home Mobile) -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZoA_i3NZ4uqGPgvVKClMfbCTMpasbAM5NkOsv6yr_jWgU1SWhUh8PNJMgSUvdMETH269yg76adVeUECPa_fsCdf0EMkmp1ZK2-BrRvFJzv9V0U8s4PCRSbFrTc8kzfZHTWHc_XW-IMZ_zdptwsjvVAMOooEpvh2KMq7MNN3wHnyrqq_P3RbBM6UhOYWqtaAq2b1CGFxWoUrUPD7VaAv2On6Z84-45WHpN34FzM46I25w4RnHeRV7-CZE" alt="Harbor Work emblem" class="w-8 h-8 rounded-md object-cover border border-dark-outline-variant" data-stitch-original-src="6c4b626d3cd4201a===../../uploads/file_00000000e03c8211b7bf8b74124735a8-81aa64.png">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">YouTube Tracker</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="sfx-toggle" type="button" aria-pressed="true" aria-label="Toggle studio sound effects" class="inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span id="sfx-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+        </button>
+        <div class="w-9 h-9 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center font-label text-label-sm">
+          <span data-design-text-token="label-sm">HT</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-md studio-enter">
+      <!-- Add Competitor Input -->
+      <section aria-label="Add competitor" class="flex items-center gap-gutter-xs">
+        <label class="relative flex-1 flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-title-md text-dark-outline absolute left-3 pointer-events-none">link</span>
+          <input id="add-channel-input" type="url" placeholder="Add @handle or channel URL" aria-label="Add YouTube channel" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant pl-10 pr-gutter-sm py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary focus:outline-none">
+        </label>
+        <button id="add-channel-btn" type="button" aria-label="Save competitor channel" class="shrink-0 inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+        </button>
+      </section>
+
+      <!-- Saved Channels Horizontal Pill Strip -->
+      <section aria-label="Saved channels" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Saved Competitors (Tap to switch)</span>
+        <div id="channel-pills" class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+          <!-- Populated by script -->
+        </div>
+      </section>
+
+      <!-- Active Channel Actions Card -->
+      <article class="rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div id="active-channel-avatar" class="w-10 h-10 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center font-label text-label-lg shrink-0">MM</div>
+            <div class="flex flex-col min-w-0">
+              <h1 id="active-channel-name" data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface truncate">MagnatesMedia</h1>
+              <span id="active-channel-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">1.84M subs • 148 videos</span>
+            </div>
+          </div>
+          <a id="open-youtube-link" href="https://www.youtube.com/@MagnatesMedia" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-sm">YouTube</span>
+          </a>
+        </div>
+
+        <button id="copy-channel-url-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg text-dark-primary" aria-hidden="true">content_copy</span>
+          <span data-design-text-token="label-sm">Copy Channel URL</span>
+        </button>
+      </article>
+
+      <!-- Feed Tabs: Watched / Latest / Popular -->
+      <div role="tablist" aria-label="Video feed mode" class="grid grid-cols-3 p-gutter-xs rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant">
+        <button role="tab" id="tab-recent" type="button" aria-selected="true" class="py-2 px-gutter-xs rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">
+          <span data-design-text-token="label-sm">Watched #</span>
+        </button>
+        <button role="tab" id="tab-latest" type="button" aria-selected="false" class="py-2 px-gutter-xs rounded text-dark-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">Latest</span>
+        </button>
+        <button role="tab" id="tab-popular" type="button" aria-selected="false" class="py-2 px-gutter-xs rounded text-dark-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">Popular</span>
+        </button>
+      </div>
+
+      <!-- Exact Index Banner -->
+      <div id="position-banner" class="rounded bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-2 flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md text-dark-secondary shrink-0" aria-hidden="true">history</span>
+        <span id="position-banner-text" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Watched at #14 of 148 • Check above &amp; below</span>
+      </div>
+
+      <!-- Video Cards -->
+      <div id="video-list" class="flex flex-col gap-gutter-sm">
+        <!-- Populated by script -->
+      </div>
+
+      <div id="copy-toast" role="status" aria-live="polite" class="hidden rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+        <span id="copy-toast-text" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Copied</span>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Navigation (Shell Parity) -->
+    <nav aria-label="Mobile studio navigation" class="sticky bottom-0 z-20 bg-dark-surface-container-lowest border-t border-dark-outline-variant px-gutter-sm py-2 grid grid-cols-5">
+      <a href="../home-mobile/HarborWorkHomeMobile.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../youtube-mobile/HarborWorkYouTubeMobile.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_display</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">YouTube</span>
+      </a>
+      <a href="../ai-hub-mobile/HarborWorkAIHubMobile.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Hub</span>
+      </a>
+      <a href="../prompts-mobile/HarborWorkPromptsMobile.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Prompts</span>
+      </a>
+      <a href="../editor-mobile/HarborWorkVideoEditorMobile.html" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">movie_edit</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Editor</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var sfxEnabled = true;
+      var audioCtx = null;
+
+      function playStudioTone(freq, duration) {
+        if (!sfxEnabled) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      var sfxToggle = document.getElementById('sfx-toggle');
+      var sfxIcon = document.getElementById('sfx-icon');
+      if (sfxToggle) {
+        sfxToggle.addEventListener('click', function () {
+          sfxEnabled = !sfxEnabled;
+          sfxToggle.setAttribute('aria-pressed', String(sfxEnabled));
+          sfxIcon.textContent = sfxEnabled ? 'volume_up' : 'volume_off';
+          if (sfxEnabled) playStudioTone(640, 0.08);
+        });
+      }
+
+      var channels = [
+        {
+          id: 'magnates',
+          initials: 'MM',
+          name: 'MagnatesMedia',
+          handle: '@MagnatesMedia',
+          url: 'https://www.youtube.com/@MagnatesMedia',
+          subs: '1.84M subs',
+          totalVideos: 148,
+          watchedIndex: 14,
+          videos: {
+            recent: [
+              { index: 13, title: 'The Dark Truth Behind Red Bull’s Marketing Machine', views: '940K views', url: 'https://www.youtube.com/watch?v=mm_redbull_13', watched: false },
+              { index: 14, title: 'How NVIDIA Became the Most Powerful Company on Earth', views: '3.1M views', url: 'https://www.youtube.com/watch?v=mm_nvidia_14', watched: true },
+              { index: 15, title: 'Why Rolex Refuses to Sell You a Watch', views: '2.4M views', url: 'https://www.youtube.com/watch?v=mm_rolex_15', watched: false }
+            ],
+            latest: [
+              { index: 1, title: 'How Dyson Engineered a Billion-Dollar Vacuum Empire', views: '412K views', url: 'https://www.youtube.com/watch?v=mm_dyson_01', watched: false },
+              { index: 2, title: 'The Genius Strategy That Saved LEGO From Bankruptcy', views: '685K views', url: 'https://www.youtube.com/watch?v=mm_lego_02', watched: false }
+            ],
+            popular: [
+              { index: 42, title: 'The Untold Story of Steve Jobs & Pixar', views: '8.7M views', url: 'https://www.youtube.com/watch?v=mm_pixar_42', watched: false }
+            ]
+          }
+        },
+        {
+          id: 'fireship',
+          initials: 'FS',
+          name: 'Fireship',
+          handle: '@Fireship',
+          url: 'https://www.youtube.com/@Fireship',
+          subs: '3.42M subs',
+          totalVideos: 690,
+          watchedIndex: 8,
+          videos: {
+            recent: [
+              { index: 7, title: 'TypeScript 5.8 in 100 Seconds', views: '780K views', url: 'https://www.youtube.com/watch?v=fs_ts_07', watched: false },
+              { index: 8, title: 'The AI Coding Workflow That Replaced My IDE', views: '1.9M views', url: 'https://www.youtube.com/watch?v=fs_ide_08', watched: true },
+              { index: 9, title: 'SQLite Is Taking Over the Cloud', views: '920K views', url: 'https://www.youtube.com/watch?v=fs_sqlite_09', watched: false }
+            ],
+            latest: [
+              { index: 1, title: 'WebGPU Just Changed Browser Graphics Forever', views: '520K views', url: 'https://www.youtube.com/watch?v=fs_wgpu_01', watched: false }
+            ],
+            popular: [
+              { index: 112, title: 'JavaScript in 100 Seconds', views: '5.9M views', url: 'https://www.youtube.com/watch?v=fs_js_112', watched: false }
+            ]
+          }
+        },
+        {
+          id: 'ali',
+          initials: 'AA',
+          name: 'Ali Abdaal',
+          handle: '@aliabdaal',
+          url: 'https://www.youtube.com/@aliabdaal',
+          subs: '6.10M subs',
+          totalVideos: 912,
+          watchedIndex: 19,
+          videos: {
+            recent: [
+              { index: 18, title: 'How I Plan My Entire Week in 15 Minutes', views: '490K views', url: 'https://www.youtube.com/watch?v=aa_plan_18', watched: false },
+              { index: 19, title: 'My Complete YouTube Scripting System', views: '810K views', url: 'https://www.youtube.com/watch?v=aa_script_19', watched: true }
+            ],
+            latest: [
+              { index: 1, title: 'How to Stay Consistent When Motivation Fades', views: '230K views', url: 'https://www.youtube.com/watch?v=aa_mot_01', watched: false }
+            ],
+            popular: [
+              { index: 204, title: 'How I Type REALLY Fast (156 WPM)', views: '11.2M views', url: 'https://www.youtube.com/watch?v=aa_type_204', watched: false }
+            ]
+          }
+        }
+      ];
+
+      var activeChannelId = 'magnates';
+      var activeTab = 'recent';
+
+      function showToast(msg) {
+        playStudioTone(760, 0.1);
+        var toast = document.getElementById('copy-toast');
+        document.getElementById('copy-toast-text').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(function () { toast.classList.add('hidden'); }, 1600);
+      }
+
+      function copyText(text, msg) {
+        try { if (navigator.clipboard) navigator.clipboard.writeText(text); } catch (e) {}
+        showToast(msg);
+      }
+
+      function renderPills() {
+        var box = document.getElementById('channel-pills');
+        box.innerHTML = '';
+        channels.forEach(function (ch) {
+          var active = ch.id === activeChannelId;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'shrink-0 px-gutter-md py-1.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm'
+            : 'shrink-0 px-gutter-md py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm';
+          btn.textContent = ch.name;
+          btn.addEventListener('click', function () {
+            activeChannelId = ch.id;
+            playStudioTone(540, 0.06);
+            renderPills();
+            renderChannel();
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function renderChannel() {
+        var ch = channels.find(function (c) { return c.id === activeChannelId; }) || channels[0];
+        document.getElementById('active-channel-avatar').textContent = ch.initials;
+        document.getElementById('active-channel-name').textContent = ch.name;
+        document.getElementById('active-channel-meta').textContent = ch.subs + ' • ' + ch.totalVideos + ' videos';
+        document.getElementById('open-youtube-link').href = ch.url;
+
+        var banner = document.getElementById('position-banner');
+        if (activeTab === 'recent') {
+          banner.classList.remove('hidden');
+          document.getElementById('position-banner-text').textContent = 'Watched at #' + ch.watchedIndex + ' of ' + ch.totalVideos + ' • Check above & below';
+        } else {
+          banner.classList.add('hidden');
+        }
+
+        var list = document.getElementById('video-list');
+        list.innerHTML = '';
+        (ch.videos[activeTab] || []).forEach(function (v) {
+          var card = document.createElement('article');
+          card.className = v.watched
+            ? 'rounded-md bg-dark-surface-container-high border border-dark-secondary p-gutter-md flex flex-col gap-gutter-sm'
+            : 'rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm';
+
+          card.innerHTML =
+            '<div class="flex items-start gap-gutter-sm">' +
+              '<span class="px-2 py-0.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-md text-dark-primary tabular-nums shrink-0">#' + v.index + '</span>' +
+              '<div class="flex flex-col gap-gutter-xs min-w-0">' +
+                '<h2 data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">' + v.title + '</h2>' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">' + v.views + (v.watched ? ' • Recently Watched' : '') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-gutter-xs">' +
+              '<button type="button" data-copy-title class="py-1.5 rounded border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-label text-label-sm">Copy Title</button>' +
+              '<button type="button" data-copy-url class="py-1.5 rounded border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-label text-label-sm">Copy URL</button>' +
+              '<a href="' + v.url + '" target="_blank" rel="noopener noreferrer" class="py-1.5 rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm text-center">Watch</a>' +
+            '</div>';
+
+          card.querySelector('[data-copy-title]').addEventListener('click', function () { copyText(v.title, 'Title copied'); });
+          card.querySelector('[data-copy-url]').addEventListener('click', function () { copyText(v.url, 'Video URL copied'); });
+          list.appendChild(card);
+        });
+      }
+
+      document.getElementById('copy-channel-url-btn').addEventListener('click', function () {
+        var ch = channels.find(function (c) { return c.id === activeChannelId; }) || channels[0];
+        copyText(ch.url, 'Channel URL copied');
+      });
+
+      var tabs = {
+        recent: document.getElementById('tab-recent'),
+        latest: document.getElementById('tab-latest'),
+        popular: document.getElementById('tab-popular')
+      };
+
+      Object.keys(tabs).forEach(function (key) {
+        tabs[key].addEventListener('click', function () {
+          activeTab = key;
+          Object.keys(tabs).forEach(function (k) {
+            var active = k === key;
+            tabs[k].setAttribute('aria-selected', String(active));
+            tabs[k].className = active
+              ? 'py-2 px-gutter-xs rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm'
+              : 'py-2 px-gutter-xs rounded text-dark-on-surface-variant font-label text-label-sm';
+          });
+          playStudioTone(520, 0.06);
+          renderChannel();
+        });
+      });
+
+      document.getElementById('add-channel-btn').addEventListener('click', function () {
+        var input = document.getElementById('add-channel-input');
+        var raw = input.value.trim();
+        if (!raw) return;
+        var handle = raw.indexOf('@') !== -1 ? '@' + raw.split('@').pop().split('/')[0] : '@' + raw.replace(/[^a-zA-Z0-9_]/g, '');
+        var cleanName = handle.replace('@', '');
+        var newId = 'ch_' + Date.now();
+        channels.unshift({
+          id: newId,
+          initials: cleanName.slice(0, 2).toUpperCase(),
+          name: cleanName,
+          handle: handle,
+          url: 'https://www.youtube.com/' + handle,
+          subs: 'Tracked',
+          totalVideos: 42,
+          watchedIndex: 1,
+          videos: {
+            recent: [{ index: 1, title: cleanName + ' — Latest Upload', views: '124K views', url: 'https://www.youtube.com/' + handle, watched: true }],
+            latest: [{ index: 1, title: cleanName + ' — Latest Upload', views: '124K views', url: 'https://www.youtube.com/' + handle, watched: true }],
+            popular: [{ index: 1, title: cleanName + ' — Top Video', views: '1.4M views', url: 'https://www.youtube.com/' + handle, watched: false }]
+          }
+        });
+        activeChannelId = newId;
+        input.value = '';
+        showToast('Saved ' + cleanName);
+        renderPills();
+        renderChannel();
+      });
+
+      renderPills();
+      renderChannel();
+    })();
+  </script>
+
+
+</body></html>

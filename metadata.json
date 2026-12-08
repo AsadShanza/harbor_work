@@ -1,0 +1,6 @@
+{
+  "name": "Harbor Work",
+  "description": "A dark-first creator and AI production studio with Firebase Auth, Colorful Notepad, and Master Prompts synced in Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
