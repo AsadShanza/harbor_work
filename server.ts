@@ -996,6 +996,228 @@ function inspectYtdlpEnvConfig(): {
   };
 }
 
+type YtBackendConfigIssue =
+  | 'URL_MISSING'
+  | 'INVALID_URL'
+  | 'KEY_MISSING'
+  | 'KEY_HAS_WHITESPACE'
+  | 'KEY_HAS_CONTROL_CHARS'
+  | 'KEY_HAS_QUOTES'
+  | 'KEY_PLACEHOLDER';
+
+function inspectYtBackendEnvConfig(): {
+  hasUrl: boolean;
+  urlValid: boolean;
+  backendUrl: URL | null;
+  ytBase: string;
+  hasKey: boolean;
+  keyFormatValid: boolean;
+  backendKey: string;
+  issues: YtBackendConfigIssue[];
+} {
+  const rawUrl = (process.env.YT_BACKEND_URL || '').trim().replace(/\/+$/, '');
+  const rawKey = process.env.YT_API_KEY || '';
+  const trimmedKey = rawKey.trim();
+  const issues: YtBackendConfigIssue[] = [];
+
+  let backendUrl: URL | null = null;
+  let urlValid = false;
+  if (!rawUrl) {
+    issues.push('URL_MISSING');
+  } else {
+    try {
+      const parsed = new URL(rawUrl);
+      if (
+        ['https:', 'http:'].includes(parsed.protocol) &&
+        !parsed.username &&
+        !parsed.password &&
+        !isBlockedHostname(parsed.hostname)
+      ) {
+        backendUrl = parsed;
+        urlValid = true;
+      }
+    } catch {
+      urlValid = false;
+    }
+    if (!urlValid) {
+      issues.push('INVALID_URL');
+    }
+  }
+
+  const hasKey = Boolean(trimmedKey);
+  if (!hasKey) {
+    issues.push('KEY_MISSING');
+  } else {
+    if (rawKey !== trimmedKey) {
+      issues.push('KEY_HAS_WHITESPACE');
+    }
+    if (/[\r\n]/.test(trimmedKey)) {
+      issues.push('KEY_HAS_CONTROL_CHARS');
+    }
+    if (
+      (trimmedKey.startsWith('"') && trimmedKey.endsWith('"')) ||
+      (trimmedKey.startsWith("'") && trimmedKey.endsWith("'"))
+    ) {
+      issues.push('KEY_HAS_QUOTES');
+    }
+    if (/^(change-me|your-|example)/i.test(trimmedKey)) {
+      issues.push('KEY_PLACEHOLDER');
+    }
+  }
+
+  const blockingKeyIssues: YtBackendConfigIssue[] = [
+    'KEY_MISSING',
+    'KEY_HAS_CONTROL_CHARS',
+    'KEY_HAS_QUOTES',
+    'KEY_PLACEHOLDER',
+  ];
+  const keyFormatValid =
+    hasKey && !issues.some((issue) => blockingKeyIssues.includes(issue));
+
+  return {
+    hasUrl: Boolean(rawUrl),
+    urlValid,
+    backendUrl,
+    ytBase: backendUrl
+      ? `${backendUrl.origin}${backendUrl.pathname.replace(/\/+$/, '')}`
+      : '',
+    hasKey,
+    keyFormatValid,
+    backendKey: trimmedKey,
+    issues,
+  };
+}
+
+function validateYouTubeQueryUrl(rawUrl: unknown): URL | null {
+  const mediaUrl = typeof rawUrl === 'string' ? rawUrl.trim() : '';
+  if (!mediaUrl || mediaUrl.length > 2048) {
+    return null;
+  }
+  let parsedMediaUrl: URL;
+  try {
+    parsedMediaUrl = new URL(mediaUrl);
+  } catch {
+    return null;
+  }
+  const youtubeHosts = new Set([
+    'youtube.com',
+    'www.youtube.com',
+    'm.youtube.com',
+    'youtu.be',
+    'youtube-nocookie.com',
+    'music.youtube.com',
+  ]);
+  if (
+    !['http:', 'https:'].includes(parsedMediaUrl.protocol) ||
+    !youtubeHosts.has(parsedMediaUrl.hostname.toLowerCase()) ||
+    parsedMediaUrl.username ||
+    parsedMediaUrl.password
+  ) {
+    return null;
+  }
+  return parsedMediaUrl;
+}
+
+function extractReadableUpstreamError(
+  rawText: string,
+  status: number,
+  fallbackAction: string
+): string {
+  const trimmed = rawText.trim();
+  if (trimmed) {
+    try {
+      const parsed = JSON.parse(trimmed) as Record<string, unknown>;
+      const candidate =
+        (typeof parsed.message === 'string' && parsed.message.trim()) ||
+        (typeof parsed.detail === 'string' && parsed.detail.trim()) ||
+        (typeof parsed.error === 'string' && parsed.error.trim());
+      if (candidate) return candidate.slice(0, 500);
+    } catch {
+      // Not JSON; fall through to HTML / plain text check
+    }
+    if (looksLikeHtmlText(trimmed)) {
+      return 'The YouTube backend is waking up or returned an HTML error page. Wait a few seconds and retry.';
+    }
+    return trimmed.slice(0, 500);
+  }
+  return `${fallbackAction} (HTTP ${status}).`;
+}
+
+async function resolveYtBackendContext(
+  req: Request,
+  res: Response
+): Promise<{
+  uid: string;
+  ytBase: string;
+  backendKey: string;
+  backendUrl: URL;
+} | null> {
+  const uid = await verifyFirebaseBearerToken(req);
+  if (!uid) {
+    res.status(401).json({
+      error: 'AUTH_REQUIRED',
+      message: 'Please sign in to use the YouTube downloader.',
+    });
+    return null;
+  }
+
+  const cfg = inspectYtBackendEnvConfig();
+  if (!cfg.hasUrl || !cfg.hasKey) {
+    res.status(424).json({
+      error: 'YT_BACKEND_NOT_CONFIGURED',
+      message:
+        'YouTube downloader is not configured. Add YT_BACKEND_URL and YT_API_KEY to server secrets.',
+    });
+    return null;
+  }
+
+  if (!cfg.urlValid || !cfg.backendUrl) {
+    res.status(500).json({
+      error: 'INVALID_YT_BACKEND_CONFIG',
+      message: 'YT_BACKEND_URL must be a valid public HTTP or HTTPS URL.',
+    });
+    return null;
+  }
+
+  if (!cfg.keyFormatValid) {
+    const hintParts: string[] = [];
+    if (cfg.issues.includes('KEY_HAS_QUOTES')) {
+      hintParts.push('remove surrounding quotation marks');
+    }
+    if (cfg.issues.includes('KEY_HAS_CONTROL_CHARS')) {
+      hintParts.push('remove line breaks');
+    }
+    if (cfg.issues.includes('KEY_PLACEHOLDER')) {
+      hintParts.push('replace the example placeholder with your real secret');
+    }
+    res.status(424).json({
+      error: 'YT_API_KEY_MISCONFIGURED',
+      message: `YT_API_KEY in server secrets appears misconfigured (${hintParts.join('; ') || 'invalid format'}).`,
+    });
+    return null;
+  }
+
+  try {
+    await validateSafeExternalUrl(cfg.ytBase);
+  } catch (err) {
+    res.status(500).json({
+      error: 'INVALID_YT_BACKEND_CONFIG',
+      message:
+        err instanceof Error
+          ? err.message
+          : 'YT_BACKEND_URL target is not allowed.',
+    });
+    return null;
+  }
+
+  return {
+    uid,
+    ytBase: cfg.ytBase,
+    backendKey: cfg.backendKey,
+    backendUrl: cfg.backendUrl,
+  };
+}
+
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '20mb' }));
@@ -1012,6 +1234,361 @@ async function startServer() {
       hasUrl: Boolean(cobaltBaseRaw),
       hasKey: Boolean(cobaltKey),
     });
+  });
+
+  app.get('/api/yt-downloader/status', (_req: Request, res: Response) => {
+    const cfg = inspectYtBackendEnvConfig();
+    res.json({
+      configured: Boolean(cfg.urlValid && cfg.hasKey && cfg.keyFormatValid),
+      hasUrl: cfg.hasUrl,
+      hasKey: cfg.hasKey,
+      urlValid: cfg.urlValid,
+      keyFormatValid: cfg.keyFormatValid,
+      issues: cfg.issues,
+    });
+  });
+
+  app.get('/api/yt-downloader/formats', async (req: Request, res: Response) => {
+    const ctx = await resolveYtBackendContext(req, res);
+    if (!ctx) return;
+
+    const parsedMediaUrl = validateYouTubeQueryUrl(req.query?.url);
+    if (!parsedMediaUrl) {
+      res.status(400).json({
+        error: 'INVALID_URL',
+        message: 'Enter a valid YouTube URL.',
+      });
+      return;
+    }
+
+    const controller = new AbortController();
+    let timedOut = false;
+    let clientDisconnected = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 120 * 1000);
+    const onClose = () => {
+      if (!res.writableFinished) {
+        clientDisconnected = true;
+        controller.abort();
+      }
+    };
+    res.on('close', onClose);
+
+    try {
+      const targetUrl = `${ctx.ytBase}/api/formats?url=${encodeURIComponent(
+        parsedMediaUrl.toString()
+      )}`;
+      const upstream = await fetch(targetUrl, {
+        method: 'GET',
+        headers: {
+          'X-Api-Key': ctx.backendKey,
+          Accept: 'application/json',
+        },
+        redirect: 'manual',
+        signal: controller.signal,
+      });
+
+      if (upstream.status >= 300 && upstream.status < 400) {
+        res.status(424).json({
+          error: 'YT_BACKEND_REDIRECT',
+          message: 'The YouTube backend returned an unexpected redirect.',
+        });
+        return;
+      }
+
+      const rawText = await upstream.text().catch(() => '');
+      if (!upstream.ok) {
+        const readableMessage = extractReadableUpstreamError(
+          rawText,
+          upstream.status,
+          'Could not fetch video qualities'
+        );
+        const safeStatus =
+          !upstream.status ||
+          upstream.status === 401 ||
+          upstream.status === 403 ||
+          upstream.status >= 500
+            ? 424
+            : upstream.status;
+        res.status(safeStatus).json({
+          error:
+            upstream.status === 401 || upstream.status === 403
+              ? 'YT_API_KEY_REJECTED'
+              : 'YT_FORMATS_FAILED',
+          message: readableMessage,
+        });
+        return;
+      }
+
+      let payload: unknown = null;
+      try {
+        payload = JSON.parse(rawText);
+      } catch {
+        payload = null;
+      }
+      if (!payload || typeof payload !== 'object') {
+        res.status(424).json({
+          error: 'YT_UNEXPECTED_RESPONSE',
+          message: looksLikeHtmlText(rawText)
+            ? 'The YouTube backend is still starting up. Wait a moment and retry.'
+            : 'The YouTube backend returned an invalid formats response.',
+        });
+        return;
+      }
+
+      res.setHeader('Cache-Control', 'no-store');
+      res.status(200).json(payload);
+    } catch (error) {
+      if (clientDisconnected) return;
+      if (timedOut || controller.signal.aborted) {
+        if (!res.headersSent) {
+          res.status(424).json({
+            error: 'YT_BACKEND_TIMEOUT',
+            message: 'Fetching video qualities timed out. Please try again.',
+          });
+        }
+        return;
+      }
+      console.error('[yt-downloader] formats proxy failed', error);
+      if (!res.headersSent) {
+        res.status(424).json({
+          error: 'YT_BACKEND_UNREACHABLE',
+          message: 'Could not reach the YouTube backend. Please retry shortly.',
+        });
+      }
+    } finally {
+      clearTimeout(timeout);
+      res.off('close', onClose);
+    }
+  });
+
+  async function proxyYtBackendMediaStream(
+    req: Request,
+    res: Response,
+    endpointPath: '/api/download' | '/api/audio',
+    mode: 'video' | 'audio'
+  ) {
+    const ctx = await resolveYtBackendContext(req, res);
+    if (!ctx) return;
+
+    const parsedMediaUrl = validateYouTubeQueryUrl(req.query?.url);
+    if (!parsedMediaUrl) {
+      res.status(400).json({
+        error: 'INVALID_URL',
+        message: 'Enter a valid YouTube URL.',
+      });
+      return;
+    }
+
+    const queryParams = new URLSearchParams({
+      url: parsedMediaUrl.toString(),
+    });
+
+    if (endpointPath === '/api/download') {
+      const formatId =
+        typeof req.query?.format_id === 'string' ? req.query.format_id.trim() : '';
+      if (!formatId || !/^[a-zA-Z0-9._+\-/]{1,64}$/.test(formatId)) {
+        res.status(400).json({
+          error: 'INVALID_FORMAT_ID',
+          message: 'Select a valid video quality format before downloading.',
+        });
+        return;
+      }
+      queryParams.set('format_id', formatId);
+    }
+
+    const controller = new AbortController();
+    let timedOut = false;
+    let clientDisconnected = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 15 * 60 * 1000);
+    const onClose = () => {
+      if (!res.writableFinished) {
+        clientDisconnected = true;
+        controller.abort();
+      }
+    };
+    res.on('close', onClose);
+
+    try {
+      const targetUrl = `${ctx.ytBase}${endpointPath}?${queryParams.toString()}`;
+      const upstream = await fetch(targetUrl, {
+        method: 'GET',
+        headers: {
+          'X-Api-Key': ctx.backendKey,
+          Accept: '*/*',
+        },
+        redirect: 'manual',
+        signal: controller.signal,
+      });
+
+      if (upstream.status >= 300 && upstream.status < 400) {
+        res.status(424).json({
+          error: 'YT_BACKEND_REDIRECT',
+          message: 'The YouTube backend returned an unexpected redirect.',
+        });
+        return;
+      }
+
+      if (!upstream.ok || !upstream.body) {
+        const rawErrText = await upstream.text().catch(() => '');
+        const readableMessage = extractReadableUpstreamError(
+          rawErrText,
+          upstream.status,
+          mode === 'audio' ? 'MP3 download failed' : 'Video download failed'
+        );
+        const safeStatus =
+          !upstream.status ||
+          upstream.status === 401 ||
+          upstream.status === 403 ||
+          upstream.status >= 500
+            ? 424
+            : upstream.status;
+        res.status(safeStatus).json({
+          error:
+            upstream.status === 401 || upstream.status === 403
+              ? 'YT_API_KEY_REJECTED'
+              : 'YT_DOWNLOAD_FAILED',
+          message: readableMessage,
+        });
+        return;
+      }
+
+      const upstreamContentType = (
+        upstream.headers.get('content-type') || ''
+      ).trim();
+      const lowerContentType = upstreamContentType.toLowerCase();
+
+      if (
+        lowerContentType.includes('application/json') ||
+        lowerContentType.includes('text/html') ||
+        lowerContentType.includes('application/xhtml') ||
+        lowerContentType.startsWith('text/') ||
+        lowerContentType.includes('xml')
+      ) {
+        const bodyText = await upstream.text().catch(() => '');
+        const readableMessage = extractReadableUpstreamError(
+          bodyText,
+          upstream.status,
+          'The YouTube service returned unexpected non-media content'
+        );
+        res.status(424).json({
+          error: 'YT_UNEXPECTED_RESPONSE',
+          message: readableMessage,
+        });
+        return;
+      }
+
+      const reader = upstream.body.getReader();
+      const firstRead = await reader.read();
+      if (firstRead.done || !firstRead.value || firstRead.value.length === 0) {
+        await reader.cancel().catch(() => {});
+        res.status(424).json({
+          error: 'EMPTY_YT_STREAM',
+          message: 'The YouTube backend returned an empty media stream.',
+        });
+        return;
+      }
+
+      const firstChunk = firstRead.value;
+      const headPreview = new TextDecoder('utf-8', { fatal: false }).decode(
+        firstChunk.subarray(0, Math.min(firstChunk.length, 1024))
+      );
+      if (looksLikeHtmlText(headPreview)) {
+        await reader.cancel().catch(() => {});
+        res.status(424).json({
+          error: 'YT_HTML_ERROR',
+          message:
+            'The YouTube backend returned an HTML page instead of media bytes. Wait a moment and retry.',
+        });
+        return;
+      }
+
+      const upstreamDisp = upstream.headers.get('content-disposition') || '';
+      const dispMatch = upstreamDisp.match(/filename="?([^";\r\n]+)"?/i);
+      const fallbackName =
+        mode === 'audio' ? 'youtube-audio.mp3' : 'youtube-video.mp4';
+      const { filename: safeFilename, contentType: finalContentType } =
+        normalizeMediaFilenameAndMime(
+          dispMatch?.[1] || fallbackName,
+          upstreamContentType,
+          mode
+        );
+
+      res.status(200);
+      res.setHeader('Content-Type', finalContentType);
+      res.setHeader(
+        'Content-Disposition',
+        `attachment; filename="${safeFilename}"; filename*=UTF-8''${encodeURIComponent(safeFilename)}`
+      );
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      const contentLength = upstream.headers.get('content-length');
+      if (contentLength) {
+        res.setHeader('Content-Length', contentLength);
+      }
+
+      async function* streamChunks() {
+        try {
+          yield firstChunk;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (value && value.length > 0) {
+              yield value;
+            }
+          }
+        } finally {
+          reader.releaseLock();
+        }
+      }
+
+      await pipeline(Readable.from(streamChunks()), res, {
+        signal: controller.signal,
+      });
+    } catch (error) {
+      if (clientDisconnected) {
+        if (res.headersSent && !res.writableEnded) {
+          res.end();
+        }
+        return;
+      }
+      if (timedOut || controller.signal.aborted) {
+        if (!res.headersSent) {
+          res.status(424).json({
+            error: 'YT_BACKEND_TIMEOUT',
+            message: 'The YouTube download request timed out. Please try again.',
+          });
+        } else if (!res.writableEnded) {
+          res.destroy();
+        }
+        return;
+      }
+      console.error('[yt-downloader] stream proxy failed', error);
+      if (!res.headersSent) {
+        res.status(424).json({
+          error: 'YT_BACKEND_UNREACHABLE',
+          message: 'Could not reach the YouTube backend. Please retry shortly.',
+        });
+      } else if (!res.writableEnded) {
+        res.destroy(error instanceof Error ? error : undefined);
+      }
+    } finally {
+      clearTimeout(timeout);
+      res.off('close', onClose);
+    }
+  }
+
+  app.get('/api/yt-downloader/download', async (req: Request, res: Response) => {
+    await proxyYtBackendMediaStream(req, res, '/api/download', 'video');
+  });
+
+  app.get('/api/yt-downloader/audio', async (req: Request, res: Response) => {
+    await proxyYtBackendMediaStream(req, res, '/api/audio', 'audio');
   });
 
   app.get('/api/ytdlp/status', async (req: Request, res: Response) => {
@@ -4391,10 +4968,13 @@ async function startServer() {
 
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
+    const disableHmr = process.env.DISABLE_HMR === 'true';
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
-        ws: { server: httpServer },
+        ...(disableHmr
+          ? { hmr: false, ws: false }
+          : { hmr: { server: httpServer } }),
       },
       appType: 'spa',
     });

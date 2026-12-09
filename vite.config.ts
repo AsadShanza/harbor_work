@@ -10,6 +10,21 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'safe-pwa-dev-entry-noop',
+        apply: 'serve',
+        enforce: 'pre',
+        resolveId(id) {
+          if (id === '/@vite-plugin-pwa/pwa-entry-point-loaded') {
+            return '\0safe-pwa-dev-entry-noop';
+          }
+        },
+        load(id) {
+          if (id === '\0safe-pwa-dev-entry-noop') {
+            return 'export default function registerDevSW() {}';
+          }
+        },
+      },
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
